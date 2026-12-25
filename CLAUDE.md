@@ -485,6 +485,26 @@ features/
 - **Accessibility tests** - WCAG 2.1 AA compliance using vitest-axe and @axe-core/playwright
 - Authorization tests: verify 403 for unauthorized access
 
+### Integration and E2E tests
+
+Unit tests alone don't make a feature complete here. Which suites a change needs:
+
+| Suite | Required when | How to run | Where it runs |
+|---|---|---|---|
+| API integration | Any new or changed function in `api/`: authorization, validation, storage or error responses | No suite exists yet. The first change to `api/` adds one | Not yet |
+| E2E (`features/`) | Any new or changed page, form or user flow. Each flow needs its happy path, its main error and an `@a11y` scenario | `npm run swa:start`, then `npm run test:e2e` and `npm run test:a11y` | CI runs the smoke and accessibility scenarios after a push is deployed, but not on pull requests. Run the full suite by hand |
+
+#### When work is Done
+
+- A work item is Done only when every suite its change needs, from the table above, has run and passed
+  on the final code. Link the run, or paste the result, in the work item.
+- A skipped, cancelled or missing run is not a pass. Check that the job really ran.
+- If a suite can't run yet, leave the work item open, say why in it, and link the work item that
+  will fix the suite. Only the owner can accept the gap, and that decision is recorded in the item.
+- Never skip, weaken or delete a scenario to get a green run. A flaky scenario gets its own work item.
+- A change that doesn't alter behavior, such as docs or a refactor, needs no new scenarios, but the
+  existing suites must still pass.
+
 ### Accessibility Testing
 
 This project includes comprehensive accessibility testing at both unit and E2E levels:
